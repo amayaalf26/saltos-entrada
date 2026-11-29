@@ -45,7 +45,7 @@ const params=new URLSearchParams(location.search);
 let vista=false; try{vista=localStorage.getItem(C.intro.clave_una_vez)==='1'}catch(e){}
 const reducir=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function irse(){try{localStorage.setItem(C.intro.clave_una_vez,'1')}catch(e){} location.replace(destino)}
-if((vista&&!params.has('intro'))||reducir){irse();return}
+if(reducir&&!params.has('intro')){irse();return} /* 29/11: sale SIEMPRE, cada vez que alguien entra (pedido de Alfredo) */
 document.documentElement.style.setProperty('--fondo',col.fondo);
 document.documentElement.style.setProperty('--primario',col.primario);
 document.documentElement.style.setProperty('--acento',col.acento);
